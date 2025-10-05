@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://dys8cwtaro16l"]
+
+[ext_resource type="Script" uid="uid://d2fcgodnqeq38" path="res://sprites/main.gd" id="1_ccg5i"]
+[ext_resource type="PackedScene" uid="uid://bmxc00wt113j4" path="res://sprites/background_map.tscn" id="1_qvh6j"]
+[ext_resource type="PackedScene" uid="uid://cickxf46v1pyi" path="res://sprites/shiba.tscn" id="2_r0dip"]
+[ext_resource type="PackedScene" uid="uid://ck2yuqwf1aihx" path="res://sprites/fade_transition.tscn" id="4_ccg5i"]
+[ext_resource type="AudioStream" uid="uid://dda1dodnf2syi" path="res://background_sound (mp3cut.net).wav" id="5_ey6f8"]
+[ext_resource type="Script" uid="uid://ehci311a6i41" path="res://sprites/wasd.gd" id="6_k56x5"]
+[ext_resource type="Texture2D" uid="uid://cibklvds005pd" path="res://wasd_image-removebg-preview.png" id="6_r3i6n"]
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_ccg5i")
+
+[node name="map" parent="." instance=ExtResource("1_qvh6j")]
+scale = Vector2(2, 2)
+
+[node name="shiba" parent="." instance=ExtResource("2_r0dip")]
+position = Vector2(-4315, 337)
+
+[node name="Camera2D" type="Camera2D" parent="shiba"]
+position = Vector2(220, -443)
+offset = Vector2(-195.19, 453.51)
+zoom = Vector2(0.5, 0.5)
+limit_left = -5900
+limit_top = -2400
+limit_right = 2200
+limit_bottom = 1500
+limit_smoothed = true
+
+[node name="fade_transition" parent="shiba" instance=ExtResource("4_ccg5i")]
+visible = false
+offset_left = -1136.0
+offset_top = -725.0
+offset_right = -1096.0
+offset_bottom = -685.0
+scale = Vector2(59.56695, 35.480476)
+
+[node name="Sprite2D" type="Sprite2D" parent="shiba"]
+position = Vector2(79.00001, 31.000004)
+scale = Vector2(0.264, 0.242)
+texture = ExtResource("6_r3i6n")
+script = ExtResource("6_k56x5")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_ey6f8")
+autoplay = true
